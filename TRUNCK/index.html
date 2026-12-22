@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUNCK | Logistics Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">T<span>RUNCK.</span></div>
+
+        <p class="menu-title">ISH MAYDONI</p>
+
+        <nav>
+            <button class="nav active" data-page="dashboard">⌂ Bosh sahifa</button>
+            <button class="nav" data-page="loads">▤ Yuklar</button>
+            <button class="nav" data-page="drivers">♙ Haydovchilar</button>
+            <button class="nav" data-page="map">⌖ Xarita</button>
+            <button class="nav" data-page="messages">✉ Xabarlar</button>
+            <button class="nav" data-page="settings">⚙ Sozlamalar</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="premium">
+                <h3>✦ TRUNCK Premium</h3>
+                <p>Logistikangizni yangi bosqichga olib chiqing.</p>
+            </div>
+            <div class="user">
+                <div class="avatar">XJ</div>
+                <div>
+                    <b>Xursandbek</b>
+                    <small>Hisob egasi</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="header">
+            <div>
+                <span>ISH MAYDONI / </span>
+                <b id="pageTitle">Bosh sahifa</b>
+            </div>
+
+            <div class="header-right">
+                <select id="language">
+                    <option value="uz">O‘zbekcha</option>
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                </select>
+                <button class="notification">♧</button>
+                <div class="avatar">XJ</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <div class="welcome">
+                <div>
+                    <p class="subtitle">UMUMIY KO‘RINISH</p>
+                    <h1>Assalomu alaykum, Xursandbek ✦</h1>
+                    <p>Bugun logistika ishlaringiz qanday ketmoqda?</p>
+                </div>
+
+                <button class="primary" id="openModal">
+                    + Yuk joylashtirish
+                </button>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <p>Faol yuklar</p>
+                    <h2>24</h2>
+                    <small class="green">↗ 12.8% o‘sish</small>
+                </div>
+
+                <div class="stat">
+                    <p>Mavjud haydovchilar</p>
+                    <h2>186</h2>
+                    <small class="green">↗ 8.4% o‘sish</small>
+                </div>
+
+                <div class="stat">
+                    <p>Yo‘ldagi yuklar</p>
+                    <h2>08</h2>
+                    <small>Jonli kuzatuv yoqilgan</small>
+                </div>
+
+                <div class="stat">
+                    <p>Oylik aylanma</p>
+                    <h2>48.6M</h2>
+                    <small class="green">↗ 16.2% o‘sish</small>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>So‘nggi yuklar</h2>
+                        <p>Platformadagi so‘nggi joylashtirilgan yuklar</p>
+                    </div>
+                    <button class="link-btn" data-goto="loads">Barchasini ko‘rish →</button>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>YUK</th>
+                                <th>YO‘NALISH</th>
+                                <th>TRANSPORT</th>
+                                <th>NARX</th>
+                                <th>HOLAT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loadTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel map-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Jonli logistika xaritasi</h2>
+                        <p>Transport vositalarining joylashuvi</p>
+                    </div>
+                    <button class="secondary" data-goto="map">Xaritani ochish ↗</button>
+                </div>
+
+                <div class="map">
+                    <span class="city city1">TOSHKENT</span>
+                    <span class="city city2">SAMARQAND</span>
+                    <span class="city city3">BUXORO</span>
+                    <span class="truck truck1">🚚</span>
+                    <span class="truck truck2">🚛</span>
+                    <span class="truck truck3">🚚</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- LOADS -->
+        <section id="loads" class="page">
+            <div class="welcome">
+                <div>
+                    <h1>Yuklar</h1>
+                    <p>Barcha yuklaringizni boshqaring.</p>
+                </div>
+                <button class="primary" id="openModal2">+ Yuk joylashtirish</button>
+            </div>
+
+            <input id="search" class="search" placeholder="Yuk yoki yo‘nalish bo‘yicha qidirish...">
+
+            <div class="panel table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>YUK</th>
+                            <th>YO‘NALISH</th>
+                            <th>TRANSPORT</th>
+                            <th>NARX</th>
+                            <th>HOLAT</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allLoads"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- DRIVERS -->
+        <section id="drivers" class="page">
+            <div class="welcome">
+                <div>
+                    <h1>Haydovchilar</h1>
+                    <p>Platformadagi haydovchilar.</p>
+                </div>
+            </div>
+            <div class="driver-grid" id="driverList"></div>
+        </section>
+
+        <!-- MAP -->
+        <section id="map" class="page">
+            <h1>Logistika xaritasi</h1>
+            <p>Transport yo‘nalishlari</p>
+            <div class="map big-map">
+                <span class="city city1">TOSHKENT</span>
+                <span class="city city2">SAMARQAND</span>
+                <span class="city city3">BUXORO</span>
+                <span class="truck truck1">🚚</span>
+                <span class="truck truck2">🚛</span>
+            </div>
+        </section>
+
+        <!-- MESSAGES -->
+        <section id="messages" class="page">
+            <h1>Xabarlar</h1>
+            <div class="panel empty">
+                <h2>✉</h2>
+                <h3>Hozircha xabarlar yo‘q</h3>
+                <p>Yangi suhbatlar shu yerda ko‘rinadi.</p>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="page">
+            <h1>Sozlamalar</h1>
+            <div class="panel">
+                <h3>Ilova tili</h3>
+                <select id="languageSettings">
+                    <option value="uz">O‘zbekcha</option>
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ADD LOAD MODAL -->
+<div class="modal-overlay" id="modal">
+    <div class="modal">
+        <button class="close" id="closeModal">×</button>
+        <h2>Yangi yuk joylashtirish</h2>
+        <p>Yuk haqida ma'lumotlarni kiriting.</p>
+
+        <form id="loadForm">
+            <label>Yuk nomi</label>
+            <input name="cargo" required placeholder="Masalan: Elektronika">
+
+            <label>Qayerdan</label>
+            <input name="from" required placeholder="Toshkent">
+
+            <label>Qayerga</label>
+            <input name="to" required placeholder="Samarqand">
+
+            <label>Transport turi</label>
+            <select name="vehicle">
+                <option>Fura</option>
+                <option>Isuzu</option>
+                <option>Refrigerator</option>
+                <option>Gazelle</option>
+            </select>
+
+            <label>Narx (UZS)</label>
+            <input name="price" type="number" required min="1">
+
+            <button class="primary full" type="submit">
+                Yukni joylashtirish
+            </button>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
